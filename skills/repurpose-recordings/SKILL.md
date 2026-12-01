@@ -16,9 +16,9 @@ description: Turn one or more recordings into evidence-backed posts, case studie
    recordings are covered. Keep an evidence ledger: project name and ID, file
    and transcription ID, segment index, source start/end seconds, speaker,
    excerpt, and what it supports. A partial read must be disclosed as partial.
-4. Use `get_video_analysis` or `get_video_corpus(view="rollup")` when the claim
+4. Use `get_video_analysis` when the claim
    depends on what is visible. Missing visual analysis does not block a
-   transcript-grounded post. Low coverage is unknown footage, not absence.
+   transcript-grounded post.
 5. Synthesize across the selected recordings yourself. Separate exact quotes,
    paraphrases and inferences. Preserve conflicting accounts. Do not invent
    customer identities, metrics, causal claims or outcomes. Flag missing
