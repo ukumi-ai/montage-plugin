@@ -1,7 +1,7 @@
 {
   "name": "montage",
-  "version": "0.4.0",
-  "description": "Import recordings, create editable moments, and use recordings for summaries, posts, and research through Montage MCP.",
+  "version": "0.5.0",
+  "description": "Import recordings, find the best clips, export and schedule them, and turn recordings into posts and research through Montage MCP.",
   "author": {
     "name": "Montage",
     "url": "https://montage.app"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Montage",
     "shortDescription": "Import, clip, and summarize recordings",
-    "longDescription": "Import a recording from Google Drive or Dropbox, follow its processing progress, create editable moments with links to the Montage editor, or use transcripts and visual analysis for evidence-backed writing and research in the assistant.",
+    "longDescription": "Import a recording from Google Drive or Dropbox, follow its processing progress, find the best clips with links to the Montage editor, export finished files, schedule posts through an approval you confirm, or use transcripts and visual analysis for evidence-backed writing and research in the assistant.",
     "developerName": "Montage",
     "category": "Productivity",
     "capabilities": [
@@ -30,8 +30,8 @@
     ],
     "websiteURL": "https://montage.app",
     "defaultPrompt": [
-      "Ingest this video into Montage and tell me when it is ready.",
-      "Find the best 60 seconds of this video and make a moment from it."
+      "Import this video into Montage and tell me when it is ready.",
+      "Find the best 60 seconds of this video and make it a clip."
     ]
   }
 }

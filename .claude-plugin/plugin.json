@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "montage",
-  "version": "0.4.0",
-  "description": "Import recordings, create editable moments, and use recordings for summaries, posts, and research through Montage MCP.",
+  "version": "0.5.0",
+  "description": "Import recordings, find the best clips, export and schedule them, and turn recordings into posts and research through Montage MCP.",
   "author": {
     "name": "Montage",
     "url": "https://montage.app"

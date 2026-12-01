@@ -10,7 +10,7 @@
     {
       "name": "montage",
       "source": "./",
-      "description": "Import recordings, create editable moments, and use recordings for summaries, posts, and research through Montage MCP.",
+      "description": "Import recordings, find the best clips, export and schedule them, and turn recordings into posts and research through Montage MCP.",
       "category": "Productivity",
       "tags": [
         "video",
