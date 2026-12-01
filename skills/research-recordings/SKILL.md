@@ -15,6 +15,8 @@ to who said it and when. The answer stays in chat.
   ("the 6 customer calls from November", "everything named *webinar*").
 - Large scopes: say how many recordings you will read, read the most recent or
   most relevant first, and list what you did not read.
+- Two recordings with the same opening lines and length are likely the same
+  video uploaded twice: read one, cite it once, and say so.
 
 ## 2. Read and keep a ledger
 

@@ -17,8 +17,10 @@ or "all clips from <recording>". Never ask for IDs. Ambiguous: show titles.
 
 - Saved clip settings are used: captions on by default, music off unless the
   clip has licensed music, audio cleanup as saved.
-- Shape only when the user names a destination: 9:16 for Shorts/Reels/TikTok,
-  4:5 for LinkedIn or Instagram feed, 16:9 for a YouTube video. Pass `aspect`.
+- Always pass `aspect`: 9:16 unless the user names a destination that needs
+  another shape (4:5 for LinkedIn or Instagram feed, 16:9 for a YouTube video).
+  An export with every option omitted can fail as `export_compile_rejected`;
+  if one does, retry once with `aspect` set and a new key.
 - Quality: saved choice, `1080p` if asked for "HD"; `4k` only if asked and the
   plan allows it.
 - Unsaved edits still open in a browser tab are not included: say so if the

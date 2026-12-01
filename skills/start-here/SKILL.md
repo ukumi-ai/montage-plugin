@@ -8,7 +8,9 @@ description: Show what Montage can do with the user's videos and suggest the bes
 Job: in under a minute, show the user three useful things Montage can do for
 them right now and start the one they pick. Say "clip", never "moment".
 
-1. Call `get_capabilities` and `list_projects(limit=5)`.
+1. Call `get_capabilities` and `list_projects(limit=5)`. For the newest
+   recording, read `get_video_validation` (`duration_seconds`) to tell a short
+   video from a long one; do not read every project.
 2. Suggest exactly three next steps that fit what they have:
    - **No recordings:** "Send me a Google Drive or Dropbox link to a video and
      I'll import it." Then two examples of what comes after (clips, posts).
