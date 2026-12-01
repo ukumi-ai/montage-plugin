@@ -16,13 +16,13 @@ No YouTube, direct URLs, local files or automatic clip finding in this flow.
    retry_after_seconds. Report step transitions: creating_records →
    validating_url → checking_limits → downloading → validating_video →
    checking_limits → planning → analyzing → finalizing. Child statuses name
-   validation, understanding, corpus, transcription and thumbnail. Older v1
+   validation, understanding, transcription and thumbnail. Older v1
    runs may show routing/audio_correction; new uploads keep source audio unchanged.
 3. State outranks transport status. A completed workflow can be blocked or
    failed. Stop polling on ready/blocked/failed; retain the ID if still running.
 4. On ready, read get_project and get_video_validation (duration, encoded and
-   display dimensions, rotation). Read get_transcript, get_video_analysis and
-   get_video_corpus(view="rollup") as needed. Silent v2 uploads can be ready
+   display dimensions, rotation). Read get_transcript and get_video_analysis as
+   needed. Silent v2 uploads can be ready
    with ready_for_clipping=false: no transcript, but visual analysis is usable.
    Clips on silent footage are not available over MCP yet.
 

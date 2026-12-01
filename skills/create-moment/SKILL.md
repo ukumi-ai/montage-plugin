@@ -39,10 +39,6 @@ across bad footage.
   clip candidates with hook/payoff reasoning, `category_name`,
   `max_people_count`, reframe instructions. Treat its clip candidates as
   proposals to validate against the transcript, not as final boundaries.
-- `get_video_corpus(project_id, view="rollup")` — on-screen reality: coverage
-  fraction, subject roster with speaking/tracked seconds, hard-veto ranges,
-  screen-text inventory. Only fall back to `view="full"` when the rollup is
-  genuinely not enough — it returns the whole index and is large.
 - `get_moments(project_id)` to see what already exists — don't duplicate.
 
 Low `coverage_fraction` means those windows were never analyzed, not that
@@ -71,8 +67,6 @@ survive all four reads:
   mid-word.
 - The story beat comes from **video analysis** scenes/clip candidates — a
   moment should be one coherent beat (or a hook plus its payoff).
-- **Corpus** hard-veto ranges are exclusions: do not cut inside them, and
-  prefer windows where the speaking subject is also on camera.
 - **Validation** bounds it: `0 <= start < end <= duration_seconds`, and if
   `is_valid` is false or speech/person detection is empty, say so before
   creating anything.
@@ -92,7 +86,7 @@ create_moment(project_id=<id>, title=<title>, segments=[[start, end]], idempoten
 ```
 
 - `segments`: `[[start, end], ...]` in absolute video seconds, picked from
-  `get_transcript` (`timestamp_format="seconds"`) or `get_video_corpus`. The
+  `get_transcript` (`timestamp_format="seconds"`) or `get_video_analysis`. The
   server reads the stored transcript for speaker detection; do not send
   transcript text.
 - `kind`: content (default), hook_montage, ad, or sponsor_read.
