@@ -14,7 +14,6 @@ carries no plugin manifests. Plugin work happens here and only here.
 ```
 .claude-plugin/
   plugin.json         Claude Code manifest
-  icon.png            Claude directory listing icon (square PNG, 512–2048 px)
   marketplace.json    marketplace — read by BOTH hosts, see note below
 .codex-plugin/
   plugin.json         ChatGPT / Codex manifest — adds the `interface` block
@@ -23,7 +22,7 @@ skills/<name>/SKILL.md
 agents/<name>.md
 ```
 
-Only manifests (and the Claude directory icon) live in `.claude-plugin/` and `.codex-plugin/`. Everything else —
+Only manifests and the directory listing image live in `.claude-plugin/` and `.codex-plugin/`. Everything else —
 `skills/`, `agents/`, `hooks/`, `assets/`, `.mcp.json` — stays at the root. Both
 hosts enforce this.
 
