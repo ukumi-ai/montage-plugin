@@ -63,7 +63,8 @@ Platform options per target:
 ## 6. Deliver
 
 "N posts drafted for <days, times, timezone> on <accounts>. Approve here:
-<approval_url>. Nothing is posted until you confirm in Montage." List skipped
+<approval_url>. Nothing is posted until you confirm in Montage." Give the
+approval's `expires_at` in the user's timezone ("approve before …"). List skipped
 accounts and `uncaptioned_clip_ids` if any. When the user says they confirmed,
 read `get_approval(approval_id)` and then `list_posts` for the window to show
 the calendar.
