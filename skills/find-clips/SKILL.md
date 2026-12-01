@@ -73,8 +73,10 @@ Then one next-step line: "Want me to export these as video files, or schedule
 them?" If the user already asked for files ("make Shorts and give me the
 files"), go straight on:
 
-`export_clips(moment_ids=[...], idempotency_key, aspect="9:16")` (or
-`export_clip` for one; always pass `aspect`),
+`export_clips(moment_ids=[...], idempotency_key, aspect=<shape>)` (or
+`export_clip` for one). Always pass `aspect`: the shape the user asked for, or
+9:16 for Shorts/Reels/TikTok, 4:5 for LinkedIn feed, 16:9 for a YouTube video;
+9:16 when nothing is named.
 poll `get_export` per job (max 10 polls each), and list each clip with its
 `download_url` and "link valid for about an hour". Export uses the clip's saved
 settings: captions on, music off unless licensed. If export is not available
