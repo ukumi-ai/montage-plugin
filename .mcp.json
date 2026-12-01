@@ -2,8 +2,7 @@
   "mcpServers": {
     "montage": {
       "type": "http",
-      "url": "https://mcp.montage.app/mcp",
-      "oauth_resource": "https://mcp.montage.app/mcp"
+      "url": "https://mcp.montage.app/mcp"
     }
   }
 }
