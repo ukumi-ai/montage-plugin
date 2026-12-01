@@ -1,7 +1,7 @@
 # montage-plugin
 
 The **Montage** plugin for Claude Code and ChatGPT / Codex. Import recordings
-into Montage, create editable moments, or use transcripts and visual analysis
+into Montage, find and export the best clips, schedule posts, or use transcripts and visual analysis
 for evidence-backed writing and research in the assistant.
 
 ## Install
@@ -29,9 +29,13 @@ Both hosts read the same `.claude-plugin/marketplace.json`.
 
 | Component | Name |
 |---|---|
-| Skill | `ingest-video` — pull a video in from a Google Drive or Dropbox link and follow the pipeline |
-| Skill | `create-moment` — turn a segment into an editable moment with an editor link |
-| Skill | `repurpose-recordings` — write summaries, posts, and case studies or research across recordings with timestamped evidence |
+| Skill | `start-here` — see what Montage can do with your videos and pick a next step |
+| Skill | `import-video` — import a video from a Google Drive or Dropbox link and report when it's ready |
+| Skill | `find-clips` — find the best clips for Shorts, Reels, TikTok or LinkedIn and save them as editable clips |
+| Skill | `export-clips` — render clips into downloadable files, optionally with a public share link |
+| Skill | `schedule-posts` — write captions and schedule clips on your social accounts through an approval you confirm |
+| Skill | `repurpose-recording` — turn one recording into posts, a blog, a newsletter, show notes or a summary |
+| Skill | `research-recordings` — answer a question across recordings with timestamped quotes |
 | Agent | `clip-scout` — read-only scout that proposes clip segments |
 | MCP server | `montage` → `https://mcp.montage.app/mcp` |
 

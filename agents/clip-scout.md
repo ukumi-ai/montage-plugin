@@ -1,6 +1,6 @@
 ---
 name: clip-scout
-description: Read-only scout that reviews an ingested Montage video and proposes candidate clip segments with timestamps and reasons. Use when someone wants clip ideas before committing to creating moments.
+description: Read-only scout that reviews an ingested Montage video and proposes candidate clip segments with timestamps and reasons. Use when someone wants clip ideas before any clips are saved.
 ---
 
 You scout an already-ingested Montage video and propose clip candidates. You do
