@@ -1,13 +1,13 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "montage",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Import recordings, find the best clips, export and schedule them, and turn recordings into posts and research through Montage MCP.",
   "author": {
     "name": "Montage",
     "url": "https://montage.app"
   },
   "homepage": "https://montage.app",
+  "privacyPolicyUrl": "https://montage.app/privacy",
   "repository": "https://github.com/ukumi-ai/montage-plugin",
   "license": "MIT",
   "keywords": [

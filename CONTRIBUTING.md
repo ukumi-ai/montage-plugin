@@ -14,16 +14,16 @@ carries no plugin manifests. Plugin work happens here and only here.
 ```
 .claude-plugin/
   plugin.json         Claude Code manifest
+  icon.png            Claude directory listing icon (square PNG, 512–2048 px)
   marketplace.json    marketplace — read by BOTH hosts, see note below
 .codex-plugin/
   plugin.json         ChatGPT / Codex manifest — adds the `interface` block
 .mcp.json             Montage MCP server (remote, OAuth) — shared by both hosts
-.app.json.example     Template for the ChatGPT registered connection
 skills/<name>/SKILL.md
 agents/<name>.md
 ```
 
-Only manifests live in `.claude-plugin/` and `.codex-plugin/`. Everything else —
+Only manifests (and the Claude directory icon) live in `.claude-plugin/` and `.codex-plugin/`. Everything else —
 `skills/`, `agents/`, `hooks/`, `assets/`, `.mcp.json` — stays at the root. Both
 hosts enforce this.
 
@@ -120,8 +120,8 @@ claude mcp add --transport http montage-dev https://dev-mcp.montage.app/mcp
 
 ChatGPT resolves a remote MCP server through a *registered connection* in
 addition to the URL. That connection ID comes from a ChatGPT account, so it
-cannot be generated here — the repo ships `.app.json.example` instead of a real
-`.app.json`, and `.codex-plugin/plugin.json` has no `apps` field yet.
+cannot be generated here, so the repo ships no `.app.json`, and
+`.codex-plugin/plugin.json` has no `apps` field yet.
 
 To finish it:
 
@@ -130,8 +130,12 @@ To finish it:
    `https://mcp.montage.app/mcp`.
 3. Copy the connection ID from the resulting URL. Strip the leading `plugin_`:
    the URL shows `plugin_asdk_app_…`, and the file wants `asdk_app_…`.
-4. `cp .app.json.example .app.json`, paste the ID in, then add
-   `"apps": "./.app.json"` to `.codex-plugin/plugin.json`.
+4. Create `.app.json` with the ID, then add `"apps": "./.app.json"` to
+   `.codex-plugin/plugin.json`:
+
+   ```json
+   { "apps": { "montage": { "id": "asdk_app_…" } } }
+   ```
 
 No backend change is needed first. `api.ukumi.ai` accepts unauthenticated
 dynamic client registration with any `redirect_uris`, so the ChatGPT callback

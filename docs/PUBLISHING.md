@@ -46,7 +46,7 @@ The Codex install above plus install from the ChatGPT desktop app covers local t
 
 Public listing goes through the OpenAI submission portal and needs one artifact this repo cannot generate on its own: **`.app.json`**, which maps the plugin to a *registered* MCP server connection.
 
-The ID only exists after someone registers `https://mcp.montage.app/mcp` as a connection under **Settings → Security and login → Developer mode**. The developer-mode URL shows `plugin_asdk_app_…`; the file wants `asdk_app_…`, so strip the prefix. Ship it as `.app.json.example` until then — a wrong ID fails at install time with no useful error.
+The ID only exists after someone registers `https://mcp.montage.app/mcp` as a connection under **Settings → Security and login → Developer mode**. The developer-mode URL shows `plugin_asdk_app_…`; the file wants `asdk_app_…`, so strip the prefix. Don't commit `.app.json` until then — a wrong ID fails at install time with no useful error, and a placeholder file (e.g. `.app.json.example`) gets the version refused by the Claude plugin directory.
 
 ### The OAuth redirect allowlist does *not* block registration
 
@@ -71,7 +71,6 @@ Two consequences worth knowing:
 
 Public review checks store metadata and legal links. Currently absent:
 
-- `interface.privacyPolicyURL` — needs a real Montage privacy policy URL
 - `interface.termsOfServiceURL` — needs a real terms URL
 - `interface.composerIcon`, `interface.logo`, `interface.screenshots` — need assets under `./assets/`
 - `.app.json` — needs the registered connector ID above
