@@ -42,6 +42,24 @@ Both hosts read the same `.claude-plugin/marketplace.json`.
 No credentials to configure. The MCP server speaks OAuth 2.1 with dynamic client
 registration, so the host prompts you to sign in on the first tool call.
 
+## AI models behind Montage
+
+Some Montage tools send your request to AI models that Montage runs on its
+servers, and those models write part of the answer you get back. Claude then
+reads that output and writes the reply you see. Tools that do this:
+
+| Tool | What the model writes | Model | Operator |
+|---|---|---|---|
+| `generate_post_copy` | Draft captions and titles for social posts | Claude Sonnet | Anthropic |
+| `edit_clip` | Adjusted clip boundaries from your instruction | Claude Sonnet | Anthropic |
+| `get_video_analysis`, `upload_video` | Scene descriptions, clip candidates, reframe instructions | Seed (vision) | BytePlus ModelArk (ByteDance); Google Gemini as fallback when BytePlus fails or the file is too large |
+| `upload_video`, `get_transcript` | Speech-to-text transcript | Nova | Deepgram |
+
+Montage, built by Ukumi Inc., calls these providers under its own accounts.
+They do not get your Claude conversation, only the video, transcript or clip
+text the tool needs. See the [Montage privacy policy](https://montage.app/privacy)
+for how that data is handled.
+
 ## Relationship to montage-skills
 
 | Repo | Holds | For |
