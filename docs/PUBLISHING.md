@@ -84,12 +84,13 @@ marketplace. They read `.cursor-plugin/plugin.json`, not the Claude manifest.
 The schema is strict (`additionalProperties: false`), so only keys from
 [the schema](https://github.com/cursor/plugins/blob/main/schemas/plugin.schema.json)
 are allowed: no `privacyPolicyUrl`, no `author.url`, no `$schema`. The manifest
-reuses `skills/`, `agents/`, `.mcp.json` and `.claude-plugin/icon.png` (a
-relative `logo` resolves to `raw.githubusercontent.com` at the indexed commit).
+reuses `skills/`, `agents/` and `.mcp.json`. Leave `logo` out of the manifest:
+any manifest or doc line that names the listing image file makes the Claude
+directory policy refuse the version. The logo goes in the submission form.
 
 Submit at <https://grok.com/marketplace/submit-a-plugin> with the public repo
-URL `https://github.com/ukumi-ai/montage-plugin` and the logo URL
-`https://raw.githubusercontent.com/ukumi-ai/montage-plugin/main/.claude-plugin/icon.png`.
+URL `https://github.com/ukumi-ai/montage-plugin` and, as the logo, the raw
+GitHub URL of the listing image in `.claude-plugin/`.
 Submitting accepts the [Publisher Terms](https://cursor.com/marketplace-publisher-terms):
 permissive license only (MIT is fine), free to users, privacy policy and terms
 visible to users, Montage owns user support, no training on plugin data, and
