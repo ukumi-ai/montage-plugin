@@ -180,9 +180,9 @@ Skill edits take effect immediately in a running session. Changes to manifests,
 
 ## Releasing
 
-Bump `version` in **both** `.claude-plugin/plugin.json` and
-`.codex-plugin/plugin.json` in the same commit. They are independent files and
-nothing cross-checks them.
+Bump `version` in **all three** of `.claude-plugin/plugin.json`,
+`.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` in the same commit.
+They are independent files and nothing cross-checks them.
 
 Claude Code treats the version as the update trigger: leave it unchanged and
 installed users never see the new code, because it falls back to pinning the git

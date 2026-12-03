@@ -77,6 +77,31 @@ Public review checks store metadata and legal links. Currently absent:
 
 Reference: [Submit plugins](https://developers.openai.com/plugins/deploy/submission), [Plugin guidelines](https://developers.openai.com/plugins/app-guidelines), [Submission errors](https://developers.openai.com/plugins/deploy/submission-errors).
 
+## Cursor and Grok Bot — Grok marketplace submission
+
+Cursor (now "Grok Build") and Grok Bot share one plugin format and one
+marketplace. They read `.cursor-plugin/plugin.json`, not the Claude manifest.
+The schema is strict (`additionalProperties: false`), so only keys from
+[the schema](https://github.com/cursor/plugins/blob/main/schemas/plugin.schema.json)
+are allowed: no `privacyPolicyUrl`, no `author.url`, no `$schema`. The manifest
+reuses `skills/`, `agents/`, `.mcp.json` and `.claude-plugin/icon.png` (a
+relative `logo` resolves to `raw.githubusercontent.com` at the indexed commit).
+
+Submit at <https://grok.com/marketplace/submit-a-plugin> with the public repo
+URL `https://github.com/ukumi-ai/montage-plugin` and the logo URL
+`https://raw.githubusercontent.com/ukumi-ai/montage-plugin/main/.claude-plugin/icon.png`.
+Submitting accepts the [Publisher Terms](https://cursor.com/marketplace-publisher-terms):
+permissive license only (MIT is fine), free to users, privacy policy and terms
+visible to users, Montage owns user support, no training on plugin data, and
+security incidents go to legal@cursor.com. Review gives no reasons for a
+rejection. After listing, ship updates by requesting a re-index, not a new
+submission.
+
+Test locally first: clone into `~/.cursor/plugins/local/montage`, restart
+Cursor, confirm the skills load and the `plugin-montage-montage` MCP server signs
+in through OAuth. Open DCR on `api.ukumi.ai` accepts the Cursor callback, so no
+backend change is needed.
+
 ## Known backend nits
 
 Neither affects Claude Code today; both are what a stricter host trips over.
@@ -90,7 +115,8 @@ Neither affects Claude Code today; both are what a stricter host trips over.
 2. `claude plugin validate .claude-plugin/marketplace.json` clean — note that `validate .` resolves to the marketplace manifest, not the plugin manifest, so validate the plugin manifest by path too.
 3. Fresh install from the marketplace, skills and agents present, MCP server connects and authenticates.
 4. Merge to `main`, tag `v<version>`.
-5. ChatGPT only: re-submit through the portal if store metadata or the tool surface changed.
+5. Cursor / Grok Bot: request a re-index after the tag.
+6. ChatGPT only: re-submit through the portal if store metadata or the tool surface changed.
 
 ## Gotchas that cost real time
 
