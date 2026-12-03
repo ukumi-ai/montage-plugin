@@ -1,6 +1,6 @@
 # montage-plugin
 
-The **Montage** plugin for Claude Code and ChatGPT / Codex. Import recordings
+The **Montage** plugin for Claude Code, ChatGPT / Codex, Cursor and Grok Bot. Import recordings
 into Montage, find and export the best clips, schedule posts, or use transcripts and visual analysis
 for evidence-backed writing and research in the assistant.
 
@@ -24,6 +24,13 @@ codex plugin add montage@montage
 ```
 
 Both hosts read the same `.claude-plugin/marketplace.json`.
+
+**Cursor / Grok Bot**
+
+Install Montage from the Grok marketplace once it is listed. Until then, test
+locally by cloning this repo into `~/.cursor/plugins/local/montage` and
+restarting. Cursor and Grok Bot read `.cursor-plugin/plugin.json`, which points
+at the same `skills/`, `agents/` and `.mcp.json`.
 
 ## What you get
 

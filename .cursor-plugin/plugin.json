@@ -1,0 +1,31 @@
+{
+  "name": "montage",
+  "displayName": "Montage",
+  "version": "0.5.4",
+  "description": "Import recordings, find the best clips, export and schedule them, and turn recordings into posts and research through Montage MCP. Some tools use AI models run by Anthropic, BytePlus, Google and Deepgram; see the README.",
+  "author": {
+    "name": "Montage"
+  },
+  "publisher": "Montage",
+  "homepage": "https://montage.app",
+  "repository": "https://github.com/ukumi-ai/montage-plugin",
+  "license": "MIT",
+  "logo": ".claude-plugin/icon.png",
+  "keywords": [
+    "video",
+    "montage",
+    "clips",
+    "transcription",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": [
+    "video",
+    "clips",
+    "transcription",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "mcpServers": "./.mcp.json"
+}
