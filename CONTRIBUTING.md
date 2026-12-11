@@ -22,7 +22,7 @@ skills/<name>/SKILL.md
 agents/<name>.md
 ```
 
-Only manifests and the directory listing image live in `.claude-plugin/` and `.codex-plugin/`. Everything else —
+Only manifests live in `.claude-plugin/` and `.codex-plugin/`. Everything else —
 `skills/`, `agents/`, `hooks/`, `assets/`, `.mcp.json` — stays at the root. Both
 hosts enforce this.
 
