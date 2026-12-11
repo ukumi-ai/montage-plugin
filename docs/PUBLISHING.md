@@ -89,8 +89,11 @@ any manifest or doc line that names the listing image file makes the Claude
 directory policy refuse the version. The logo goes in the submission form.
 
 Submit at <https://grok.com/marketplace/submit-a-plugin> with the public repo
-URL `https://github.com/ukumi-ai/montage-plugin` and, as the logo, the raw
-GitHub URL of the listing image in `.claude-plugin/`.
+URL `https://github.com/ukumi-ai/montage-plugin` and upload the Montage logo in
+the form. The repo ships no images: the Claude directory policy refuses image
+files it cannot check, and a manifest field it does not read (such as
+`privacyPolicyUrl`). Set the logo and privacy policy URL in each directory's
+listing form instead.
 Submitting accepts the [Publisher Terms](https://cursor.com/marketplace-publisher-terms):
 permissive license only (MIT is fine), free to users, privacy policy and terms
 visible to users, Montage owns user support, no training on plugin data, and
